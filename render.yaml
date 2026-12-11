@@ -54,6 +54,11 @@ services:
         value: DB
       - key: USER_CONFIG_TYPE
         value: DB
+      # Render's proxy reaches the container from a different internal IP on almost every
+      # request. Cypht ties sessions to the client IP by default, which logs users out right
+      # after sign-in, so turn that check off (the other browser fingerprint checks still apply).
+      - key: DISABLE_IP_CHECK
+        value: "true"
 
       # --- General ---
       - key: APP_NAME

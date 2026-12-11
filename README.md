@@ -34,6 +34,7 @@ Change the image tag in the `Dockerfile` (see the [Cypht releases](https://githu
 
 ## Troubleshooting
 
-- **Login fails**: check `IMAP_AUTH_SERVER`.
+- **Login fails with an error**: check `IMAP_AUTH_SERVER`.
+- **Login just shows the login page again, with no error**: make sure `DISABLE_IP_CHECK` is `true`. Render's proxy changes the IP address Cypht sees, so with the check on, every session ends straight after sign-in.
 - **Can't send mail**: check `DEFAULT_SMTP_SERVER`. MXroute's SMTP username is the full email address.
 - **Anything else**: see the service's logs in the Render dashboard.
