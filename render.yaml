@@ -8,6 +8,8 @@ services:
     region: ohio
     dockerfilePath: ./Dockerfile
     healthCheckPath: /
+    domains:
+      - mail2.funks.org # CNAME in Cloudflare -> cypht-a9c4.onrender.com (DNS only)
     autoDeploy: true
     envVars:
       - key: PORT

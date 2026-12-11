@@ -25,6 +25,8 @@ Cypht features are "module sets", listed in `CYPHT_MODULES` in `render.yaml`. To
 
 ## Custom domain (optional)
 
+The webmail is at `mail2.funks.org`: listed under `domains` in `render.yaml`, with a CNAME record in Cloudflare pointing to `cypht-a9c4.onrender.com` (DNS only, so Render can issue the certificate). To add another domain:
+
 In the service's **Settings -> Custom Domains**, add your domain, then create the CNAME record Render shows at your DNS provider.
 
 ## Upgrading
