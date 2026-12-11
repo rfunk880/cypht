@@ -60,6 +60,13 @@ services:
       - key: DISABLE_IP_CHECK
         value: "true"
 
+      # --- Features (Cypht "module sets") ---
+      # The Docker image's default list leaves out several features from cypht.org/features.
+      # This is the image's list plus saved_searches, advanced_search, highlights,
+      # inline_message (reading pane), keyboard_shortcuts, pgp and recover_settings.
+      - key: CYPHT_MODULES
+        value: core,contacts,local_contacts,ldap_contacts,gmail_contacts,feeds,jmap,imap,smtp,account,idle_timer,desktop_notifications,calendar,themes,nux,developer,profiles,imap_folders,sievefilters,tags,history,scheduled_sends,saved_searches,advanced_search,highlights,inline_message,keyboard_shortcuts,pgp,recover_settings
+
       # --- General ---
       - key: APP_NAME
         value: Webmail

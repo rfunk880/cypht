@@ -19,6 +19,10 @@ Settings and sessions are stored in Postgres because Render wipes the container 
    - `ADMIN_USERS` (optional): comma-separated addresses allowed to see the admin pages.
 4. Click **Apply**, wait for the deploy, then open the `onrender.com` URL and sign in with a full MXroute address.
 
+## Features
+
+Cypht features are "module sets", listed in `CYPHT_MODULES` in `render.yaml`. To turn one on or off, edit that list and push to `main`.
+
 ## Custom domain (optional)
 
 In the service's **Settings -> Custom Domains**, add your domain, then create the CNAME record Render shows at your DNS provider.
