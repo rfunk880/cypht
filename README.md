@@ -23,7 +23,7 @@ Settings and sessions are stored in Postgres because Render wipes the container 
 
 Cypht features are "module sets", listed in `CYPHT_MODULES` in `render.yaml`. To turn one on or off, edit that list and push to `main`.
 
-## Custom domain (optional)
+## Custom domain
 
 The webmail is at `mail2.funks.org`: listed under `domains` in `render.yaml`, with a CNAME record in Cloudflare pointing to `cypht-a9c4.onrender.com` (DNS only, so Render can issue the certificate). To add another domain:
 
