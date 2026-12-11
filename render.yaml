@@ -1,0 +1,80 @@
+# Render Blueprint: Cypht webmail + Postgres.
+# Create with Render Dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: cypht
+    runtime: docker
+    plan: starter
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "80"
+
+      # --- Sign in with your MXroute mailbox (email + password) ---
+      - key: AUTH_TYPE
+        value: IMAP
+      - key: IMAP_AUTH_NAME
+        value: MXroute
+      - key: IMAP_AUTH_SERVER
+        sync: false # your MXroute server, e.g. something.mxrouting.net (MXroute panel -> DNS / server info)
+      - key: IMAP_AUTH_PORT
+        value: "993"
+      - key: IMAP_AUTH_TLS
+        value: "true"
+
+      # --- Outgoing mail ---
+      - key: DEFAULT_SMTP_NAME
+        value: MXroute
+      - key: DEFAULT_SMTP_SERVER
+        sync: false # same host as IMAP_AUTH_SERVER
+      - key: DEFAULT_SMTP_PORT
+        value: "465"
+      - key: DEFAULT_SMTP_TLS
+        value: "true"
+
+      # --- Settings and sessions in Postgres (container disk is wiped on every deploy) ---
+      - key: DB_CONNECTION_TYPE
+        value: host
+      - key: DB_DRIVER
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase: { name: cypht-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: cypht-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: cypht-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: cypht-db, property: user }
+      - key: DB_PASS
+        fromDatabase: { name: cypht-db, property: password }
+      - key: SESSION_TYPE
+        value: DB
+      - key: USER_CONFIG_TYPE
+        value: DB
+
+      # --- General ---
+      - key: APP_NAME
+        value: Webmail
+      - key: DEFAULT_EMAIL_DOMAIN
+        sync: false # e.g. swfunk.com, so users can sign in with just their name
+      - key: AUTO_CREATE_PROFILE
+        value: "true"
+      - key: ADMIN_USERS
+        sync: false # comma-separated mailbox addresses allowed to see the admin pages
+      - key: ALLOW_EXTERNAL_IMAGE_SOURCES
+        value: "false"
+      - key: LOG_LEVEL
+        value: WARNING
+      - key: TZ
+        value: America/New_York
+
+databases:
+  - name: cypht-db
+    plan: basic-256mb
+    region: ohio
+    databaseName: cypht
+    user: cypht
+    ipAllowList: [] # internal connections only
